@@ -1,5 +1,9 @@
 # Авторские тексты — фронтенд
 
+[Открыть корпус авторских текстов](https://teddy-ro.github.io/author_texts-frontend/) · [React](https://github.com/Teddy-Ro/author_texts-frontend/tree/lab8-author_texts-pages) · [FastAPI](https://github.com/Teddy-Ro/lexical-diversity-backend/tree/lab6-author_texts-api)
+
+В демонстрации на GitHub Pages можно отфильтровать произведения по длине, открыть карточку и сравнить лексическое разнообразие текстов. Данные и медиа встроены в приложение.
+
 Лабораторная работа №5 по теме «Расчёт лексического разнообразия авторских текстов».
 Отдельный репозиторий React-приложения. Ветка лабораторной — `lab5-author_texts-react`.
 
