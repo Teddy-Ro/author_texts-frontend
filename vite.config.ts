@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
     },
   };
   return {
+    base: mode === 'pages' ? '/author_texts-frontend/' : '/',
+    define: mode === 'pages' ? { 'import.meta.env.VITE_AUTHOR_TEXTS_DATA_MODE': JSON.stringify('mock') } : {},
     plugins: [react()],
     server: { port: 5173, strictPort: true, proxy },
     preview: { proxy },

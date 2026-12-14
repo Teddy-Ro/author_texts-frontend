@@ -55,8 +55,10 @@ export function AuthorTextsApp() {
           } />
           <Route path={AUTHOR_TEXTS_FEED_PATH} element={<AuthorTextsFeed texts={texts} minimum={appliedMinimum} listLoading={loading} />} />
           <Route path={`${AUTHOR_TEXTS_FEED_PATH}/:author_text_id`} element={<AuthorTextsFeed texts={texts} minimum={appliedMinimum} listLoading={loading} />} />
-          <Route path={AUTHOR_TEXTS_LOGIN_PATH} element={<AuthorTextsLogin />} />
-          <Route path={AUTHOR_TEXTS_ADD_PATH} element={<AuthorTextsAdd definitions={definitions} />} />
+          {import.meta.env.MODE !== 'pages' && <>
+            <Route path={AUTHOR_TEXTS_LOGIN_PATH} element={<AuthorTextsLogin />} />
+            <Route path={AUTHOR_TEXTS_ADD_PATH} element={<AuthorTextsAdd definitions={definitions} />} />
+          </>}
           <Route path="/author_texts/:author_text_id" element={<AuthorTextsDetails />} />
           <Route path="*" element={<Navigate to={AUTHOR_TEXTS_CORPUS_PATH} replace />} />
         </Routes>

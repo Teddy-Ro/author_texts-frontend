@@ -1,5 +1,11 @@
 # Авторские тексты — фронтенд
 
+[Демонстрация на GitHub Pages](https://teddy-ro.github.io/author_texts-frontend/) · [Веб-сервис FastAPI](https://github.com/Teddy-Ro/lexical-diversity-backend/tree/lab6-author_texts-api)
+
+В демонстрации доступны корпус, фильтр по длине, лента и подробности текста. Данные и медиа входят в сборку. Для входа и публикации нужен локальный запуск с API.
+
+GitHub Actions публикует ветку `lab8-author_texts-pages`. Для локальной проверки после `npm ci` выполните `npm run build -- --mode pages`, затем `npm run preview -- --mode pages` и откройте путь `/author_texts-frontend/`.
+
 Лабораторная работа №6 по теме «Расчёт лексического разнообразия авторских текстов».
 Ветка — `lab6-author_texts-api`. ЛР-5 сохранена в `lab5-author_texts-react`.
 

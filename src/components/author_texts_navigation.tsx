@@ -33,17 +33,17 @@ export function AuthorTextsNavigation() {
           <AuthorTextsIcon name="feed" /><span>Лента</span>
         </Nav.Link>
       </Nav.Item>
-      <Nav.Item>{user ? <Nav.Link as={NavLink} to={AUTHOR_TEXTS_ADD_PATH} active={pathname === AUTHOR_TEXTS_ADD_PATH}>
-        <AuthorTextsIcon name="add" /><span>Добавление</span></Nav.Link> : <Nav.Link as="button" type="button" disabled title="Войдите для добавления текста"><AuthorTextsIcon name="add" /><span>Добавление</span></Nav.Link>}</Nav.Item>
+      {import.meta.env.MODE !== 'pages' && <Nav.Item>{user ? <Nav.Link as={NavLink} to={AUTHOR_TEXTS_ADD_PATH} active={pathname === AUTHOR_TEXTS_ADD_PATH}>
+        <AuthorTextsIcon name="add" /><span>Добавление</span></Nav.Link> : <Nav.Link as="button" type="button" disabled title="Войдите для добавления текста"><AuthorTextsIcon name="add" /><span>Добавление</span></Nav.Link>}</Nav.Item>}
       <Nav.Item>
         <Nav.Link as={NavLink} to={AUTHOR_TEXTS_CORPUS_PATH} end active={corpusActive}>
           <AuthorTextsIcon name="corpus" /><span>Корпус</span>
         </Nav.Link>
       </Nav.Item>
-      <Nav.Item>{user ? <Nav.Link as="button" type="button" disabled={busy || pending} onClick={() => void logout()} title={user.username} aria-busy={busy}>
+      {import.meta.env.MODE !== 'pages' && <Nav.Item>{user ? <Nav.Link as="button" type="button" disabled={busy || pending} onClick={() => void logout()} title={user.username} aria-busy={busy}>
         <AuthorTextsIcon name="login" /><span>{busy ? 'Выход…' : 'Выход'}</span>
       </Nav.Link> : <Nav.Link as={NavLink} to={AUTHOR_TEXTS_LOGIN_PATH} active={pathname === AUTHOR_TEXTS_LOGIN_PATH}>
-        <AuthorTextsIcon name="login" /><span>Вход</span></Nav.Link>}</Nav.Item>
+        <AuthorTextsIcon name="login" /><span>Вход</span></Nav.Link>}</Nav.Item>}
       {error && <div className="author_texts_nav_error" role="alert">{error}</div>}
     </Nav>
   );
